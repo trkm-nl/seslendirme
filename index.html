@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Schaduw · Hollandaca Gölgeleme</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e8623a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2b2a;
+    --paper:#faf6ee;
+    --card:#ffffff;
+    --orange:#e8623a;
+    --orange-deep:#c94a26;
+    --teal:#1f6f6b;
+    --teal-soft:#e4f0ee;
+    --line:#e6ddc9;
+    --muted:#7d7768;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    min-height:100vh;
+    -webkit-tap-highlight-color:transparent;
+    padding-bottom:40px;
+  }
+  header{
+    padding:28px 20px 18px;
+    border-bottom:2px solid var(--line);
+    background:
+      radial-gradient(circle at 90% -10%, rgba(232,98,58,0.15), transparent 55%),
+      var(--paper);
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--orange-deep);
+    font-weight:800;
+    margin:0 0 4px;
+  }
+  h1{
+    margin:0;
+    font-size:26px;
+    font-weight:800;
+    line-height:1.15;
+  }
+  h1 span{color:var(--teal);}
+  .sub{
+    margin:8px 0 0;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.5;
+    max-width:520px;
+  }
+  main{
+    max-width:640px;
+    margin:0 auto;
+    padding:20px;
+  }
+  .card{
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:18px;
+  }
+  .card h2{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--teal);
+    font-weight:800;
+    margin:0 0 12px;
+  }
+  textarea{
+    width:100%;
+    min-height:130px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    font-family:'Nunito', sans-serif;
+    font-size:16px;
+    resize:vertical;
+    background:#fffdf8;
+    color:var(--ink);
+  }
+  textarea:focus{outline:2px solid var(--orange);outline-offset:1px;}
+  .row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top:12px;
+  }
+  select, .field{
+    font-family:'Nunito', sans-serif;
+    font-size:14px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:9px 10px;
+    background:#fffdf8;
+    color:var(--ink);
+  }
+  .btn{
+    appearance:none;
+    border:none;
+    border-radius:12px;
+    padding:12px 18px;
+    font-family:'Nunito', sans-serif;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .btn-primary{background:var(--orange);color:#fff;}
+  .btn-primary:active{background:var(--orange-deep);}
+  .btn-ghost{background:var(--teal-soft);color:var(--teal);}
+  .btn-ghost:active{background:#d3e6e3;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .slider-label{
+    font-size:13px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:4px;
+  }
+  input[type=range]{width:100%;accent-color:var(--orange);}
+  .pause-field{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);}
+  .pause-field input{width:64px;padding:8px;border-radius:8px;border:1.5px solid var(--line);font-family:'Nunito';font-size:14px;}
+
+  #sentences{display:flex;flex-direction:column;gap:10px;}
+  .sentence{
+    background:#fffdf8;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    transition:border-color .2s, background .2s;
+  }
+  .sentence.active{
+    border-color:var(--orange);
+    background:#fff2ec;
+  }
+  .s-num{
+    font-weight:800;
+    color:var(--teal);
+    font-size:13px;
+    min-width:22px;
+  }
+  .s-text{flex:1;font-size:16px;line-height:1.4;}
+  .s-btn{
+    width:38px;height:38px;
+    border-radius:50%;
+    border:none;
+    background:var(--teal-soft);
+    color:var(--teal);
+    font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .s-btn:active{background:var(--teal);color:#fff;}
+
+  .empty{
+    color:var(--muted);
+    font-size:14px;
+    text-align:center;
+    padding:20px 0;
+  }
+  .status{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:10px;
+    min-height:16px;
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    padding:20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Gölgeleme Pratiği</p>
+  <h1>Schaduw <span>·</span> Hollandaca Seslendirici</h1>
+  <p class="sub">Metnini yapıştır, cümle cümle Hollandaca dinle, üzerine gölgeleme yap. Hız ve tekrar sayısını sen ayarlarsın.</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h2>Metin</h2>
+    <textarea id="inputText" placeholder="Hollandaca metnini buraya yapıştır. Her cümle otomatik ayrılacak."></textarea>
+    <div class="row">
+      <button class="btn btn-primary" id="splitBtn">Cümlelere Ayır</button>
+      <button class="btn btn-ghost" id="clearBtn">Temizle</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ayarlar</h2>
+    <div class="slider-label"><span>Konuşma Hızı</span><span id="rateVal">0.85x</span></div>
+    <input type="range" id="rateSlider" min="0.4" max="1.3" step="0.05" value="0.85">
+
+    <div class="row" style="margin-top:14px;">
+      <div style="flex:1;min-width:180px;">
+        <div class="slider-label"><span>Ses</span></div>
+        <select id="voiceSelect"></select>
+      </div>
+      <div class="pause-field">
+        Cümle arası bekleme
+        <input type="number" id="pauseInput" value="2" min="0" max="10" step="0.5">
+        sn
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Otomatik Oynatma</h2>
+    <div class="row">
+      <button class="btn btn-primary" id="playAllBtn">▶ Tümünü Oynat</button>
+      <button class="btn btn-ghost" id="stopBtn" disabled>⏹ Durdur</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Cümleler</h2>
+    <div id="sentences"><p class="empty">Henüz cümle yok. Yukarıya metin yapıştırıp "Cümlelere Ayır"a bas.</p></div>
+  </div>
+
+</main>
+
+<footer>Cihazının Hollandaca sesini kullanır · internetsiz çalışır</footer>
+
+<script>
+let sentences = [];
+let voices = [];
+let dutchVoices = [];
+let isPlaying = false;
+let stopRequested = false;
+
+const inputText = document.getElementById('inputText');
+const splitBtn = document.getElementById('splitBtn');
+const clearBtn = document.getElementById('clearBtn');
+const sentencesDiv = document.getElementById('sentences');
+const rateSlider = document.getElementById('rateSlider');
+const rateVal = document.getElementById('rateVal');
+const voiceSelect = document.getElementById('voiceSelect');
+const pauseInput = document.getElementById('pauseInput');
+const playAllBtn = document.getElementById('playAllBtn');
+const stopBtn = document.getElementById('stopBtn');
+const statusEl = document.getElementById('status');
+
+rateSlider.addEventListener('input', () => {
+  rateVal.textContent = parseFloat(rateSlider.value).toFixed(2) + 'x';
+});
+
+function loadVoices() {
+  voices = window.speechSynthesis.getVoices();
+  dutchVoices = voices.filter(v => v.lang.toLowerCase().startsWith('nl'));
+  const list = dutchVoices.length ? dutchVoices : voices;
+  voiceSelect.innerHTML = '';
+  if (dutchVoices.length === 0) {
+    const opt = document.createElement('option');
+    opt.textContent = 'Hollandaca ses bulunamadı — sistem sesi kullanılacak';
+    opt.value = '';
+    voiceSelect.appendChild(opt);
+  }
+  list.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = v.name;
+    opt.textContent = `${v.name} (${v.lang})`;
+    voiceSelect.appendChild(opt);
+  });
+}
+window.speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function splitIntoSentences(text) {
+  const cleaned = text.trim();
+  if (!cleaned) return [];
+  const parts = cleaned
+    .split(/\n+/)
+    .flatMap(line => line.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý])/))
+    .map(s => s.trim())
+    .filter(s => s.length > 0);
+  return parts;
+}
+
+function renderSentences() {
+  sentencesDiv.innerHTML = '';
+  if (sentences.length === 0) {
+    sentencesDiv.innerHTML = '<p class="empty">Henüz cümle yok. Yukarıya metin yapıştırıp "Cümlelere Ayır"a bas.</p>';
+    return;
+  }
+  sentences.forEach((s, i) => {
+    const row = document.createElement('div');
+    row.className = 'sentence';
+    row.id = 'sent-' + i;
+    row.innerHTML = `
+      <span class="s-num">${i + 1}</span>
+      <span class="s-text">${s}</span>
+      <button class="s-btn" data-idx="${i}" aria-label="Oynat">▶</button>
+    `;
+    sentencesDiv.appendChild(row);
+  });
+  sentencesDiv.querySelectorAll('.s-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.idx);
+      speakOne(idx);
+    });
+  });
+}
+
+splitBtn.addEventListener('click', () => {
+  sentences = splitIntoSentences(inputText.value);
+  renderSentences();
+});
+
+clearBtn.addEventListener('click', () => {
+  inputText.value = '';
+  sentences = [];
+  renderSentences();
+  window.speechSynthesis.cancel();
+});
+
+function getSelectedVoice() {
+  const list = dutchVoices.length ? dutchVoices : voices;
+  return list.find(v => v.name === voiceSelect.value) || list[0] || null;
+}
+
+function speakText(text) {
+  return new Promise((resolve) => {
+    const utter = new SpeechSynthesisUtterance(text);
+    const v = getSelectedVoice();
+    if (v) utter.voice = v;
+    utter.lang = v ? v.lang : 'nl-NL';
+    utter.rate = parseFloat(rateSlider.value);
+    utter.onend = resolve;
+    utter.onerror = resolve;
+    window.speechSynthesis.speak(utter);
+  });
+}
+
+function highlight(idx) {
+  document.querySelectorAll('.sentence').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('sent-' + idx);
+  if (el) {
+    el.classList.add('active');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+async function speakOne(idx) {
+  window.speechSynthesis.cancel();
+  highlight(idx);
+  await speakText(sentences[idx]);
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+playAllBtn.addEventListener('click', async () => {
+  if (sentences.length === 0) {
+    statusEl.textContent = 'Önce metni cümlelere ayır.';
+    return;
+  }
+  isPlaying = true;
+  stopRequested = false;
+  playAllBtn.disabled = true;
+  stopBtn.disabled = false;
+  const pauseSec = parseFloat(pauseInput.value) || 0;
+
+  for (let i = 0; i < sentences.length; i++) {
+    if (stopRequested) break;
+    statusEl.textContent = `Cümle ${i + 1} / ${sentences.length} oynatılıyor…`;
+    highlight(i);
+    await speakText(sentences[i]);
+    if (stopRequested) break;
+    statusEl.textContent = `Gölgeleme için bekle… (${pauseSec}sn)`;
+    await sleep(pauseSec * 1000);
+  }
+
+  document.querySelectorAll('.sentence').forEach(el => el.classList.remove('active'));
+  statusEl.textContent = stopRequested ? 'Durduruldu.' : 'Tamamlandı ✓';
+  isPlaying = false;
+  playAllBtn.disabled = false;
+  stopBtn.disabled = true;
+});
+
+stopBtn.addEventListener('click', () => {
+  stopRequested = true;
+  window.speechSynthesis.cancel();
+  statusEl.textContent = 'Durduruldu.';
+  playAllBtn.disabled = false;
+  stopBtn.disabled = true;
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
